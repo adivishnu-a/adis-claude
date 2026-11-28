@@ -7,7 +7,7 @@ Claude Code setup for a new Mac or a new project.
 Paste this to Claude Code:
 
 ```text
-Read https://github.com/adivishnu-a/adis-claude (or ~/.adis-claude if already cloned), follow BOOTSTRAP.md in full, check my global setup first, then tailor this project by asking me and confirming before every step.
+Clone git@github.com:adivishnu-a/adis-claude.git into ~/.adis-claude over SSH (or use it if already cloned), follow BOOTSTRAP.md in full, check my global setup first, then tailor this project by asking me and confirming before every step.
 ```
 
 ## Files

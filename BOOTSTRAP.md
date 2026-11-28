@@ -32,9 +32,17 @@ Otherwise, run the steps below that are still needed, in order.
 
 ### 1.2 Clone or update this repo
 
+Use SSH. First check that it works (read-only):
+
+```bash
+ssh -T git@github.com
+```
+
+It should say `Hi adivishnu-a!`. If it doesn't, stop and tell Adi his GitHub SSH key isn't set up on this Mac yet.
+
 - If `~/.adis-claude` does not exist, ask to run:
   ```bash
-  git clone https://github.com/adivishnu-a/adis-claude ~/.adis-claude
+  git clone git@github.com:adivishnu-a/adis-claude.git ~/.adis-claude
   ```
 - If it exists, ask to run:
   ```bash
