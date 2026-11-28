@@ -1,6 +1,6 @@
 # Per-Project Recipes
 
-Agent C applies only the recipe Adi picked in `BOOTSTRAP.md` Phase 2, and confirms with Adi before every command and every config file. If an upstream command has changed, follow the upstream README and tell Adi what changed.
+Agent C applies only the recipe Adi picked in `BOOTSTRAP.md` Phase 2, and follows its Mandatory Rule for every install and config change (what, why, where, exact command, what it pulls in, how to undo). If an upstream command has changed, follow the upstream README and tell Adi what changed.
 
 ---
 
@@ -52,9 +52,24 @@ Put them in separate folders so Taste Skill never loads during app work:
 
 ## 4. Backend LSPs (Project Scope)
 
-Adi installs these himself inside Claude Code via `/plugin`, choosing project scope, so they only load in repos that need them:
+Each plugin only launches a language server program, so that program must be installed first. Agent C installs the program (after explaining it, per the Mandatory Rule). Adi installs the plugin himself inside Claude Code via `/plugin`, choosing project scope, so it only loads in repos that need it.
 
-- **Java / Spring Boot:** `jdtls-lsp@claude-plugins-official`
-- **Go:** `gopls-lsp@claude-plugins-official`
+**Java / Spring Boot**
 
-Agent C prints the reminder and does not run `/plugin` from a shell.
+- Program: `jdtls` (Eclipse JDT Language Server). Run `brew info jdtls` first and tell Adi what it pulls in (it needs a Java runtime).
+  ```bash
+  brew install jdtls
+  ```
+  Undo: `brew uninstall jdtls`.
+- Plugin: `jdtls-lsp@claude-plugins-official`
+
+**Go**
+
+- Program: `gopls` (the official Go language server). Run `brew info gopls` first and tell Adi what it pulls in.
+  ```bash
+  brew install gopls
+  ```
+  Undo: `brew uninstall gopls`.
+- Plugin: `gopls-lsp@claude-plugins-official`
+
+Agent C does not run `/plugin` from a shell.
