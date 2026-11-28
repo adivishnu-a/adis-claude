@@ -54,7 +54,7 @@ Either way, run step 1.7 before Phase 2. `gh` is optional and does not count tow
 If it is missing, the user runs the official installer themselves in Terminal, because it asks for their Mac password:
 
 ```bash
-/bin/bash -c "$(curl -fsSL [https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh](https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh))"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
 The installer prints two `eval` lines at the end that add `brew` to the PATH. Remind the user to run them.
@@ -91,7 +91,7 @@ It should say `Hi <github-username>!`. If it doesn't, stop and tell the user the
 This is the always-on set of coding guidelines. It is fetched live, untouched, from:
 
 ```text
-[https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md](https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md)
+https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md
 ```
 
 1. If `~/.claude/CLAUDE.md` already exists, warn the user and offer to back it up first:
@@ -101,7 +101,7 @@ This is the always-on set of coding guidelines. It is fetched live, untouched, f
 2. Download to a temp file, and only move it into place if the download succeeded and the file is not empty:
    ```bash
    mkdir -p ~/.claude
-   tmp=$(mktemp) && curl -fsSL [https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md](https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md) -o "$tmp" && [ -s "$tmp" ] && mv "$tmp" ~/.claude/CLAUDE.md
+   tmp=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md -o "$tmp" && [ -s "$tmp" ] && mv "$tmp" ~/.claude/CLAUDE.md
    ```
 3. If the fetch fails, stop and report the error. Never leave a partial or empty `~/.claude/CLAUDE.md` behind.
 

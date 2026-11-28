@@ -32,7 +32,7 @@ For Next.js, React, Tailwind, shadcn/ui product apps.
 1. Check requirements (read-only): Node 22+ (`node -v`) and Chrome, Edge or Chromium installed.
 2. From inside the landing-page folder, install it into that project only:
    ```bash
-   npx skills add [https://github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) --skill "design-taste-frontend"
+   npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
    ```
    If the CLI asks, choose project scope, not global.
 3. **Token warning:** the skill is heavy (about 30 KB `SKILL.md` plus 22 reference docs), and while it is in use it runs a finish gate in headless Chrome when Claude stops, with up to 10 minutes per run. Start landing-page work on a fresh 5-hour Claude Pro window.
