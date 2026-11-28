@@ -102,19 +102,25 @@ https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.
    ```
 3. If the fetch fails, stop and report the error. Never leave a partial or empty `~/.claude/CLAUDE.md` behind.
 
-### 1.5 Stop Claude from adding itself as co-author
+### 1.5 Stop Claude from adding itself to commits and PRs
 
-By default Claude Code ends every commit message with a `Co-Authored-By: Claude` line, which makes GitHub show Claude's icon next to Adi's as a co-author. This setting removes that line:
+By default Claude Code:
+
+- ends every commit message with a `Co-Authored-By: Claude` line, which makes GitHub show Claude's icon next to Adi's as a co-author;
+- ends every pull request description with a "Generated with Claude Code" line.
+
+This setting removes both:
 
 ```json
 {
   "attribution": {
-    "commit": ""
+    "commit": "",
+    "pr": ""
   }
 }
 ```
 
-Source: the `attribution.commit` entry in Claude Code's settings reference (`https://code.claude.com/docs/en/settings-reference.md`).
+Source: the `attribution.commit` and `attribution.pr` entries in Claude Code's settings reference (`https://code.claude.com/docs/en/settings-reference.md`).
 
 Steps:
 
