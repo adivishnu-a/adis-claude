@@ -43,18 +43,10 @@ For Next.js, React, Tailwind, shadcn/ui product apps.
 
 ## 3. Product App and Landing Page in the Same Repo
 
-Taste Skill's finish gate only runs while the skill is in use. The real risk is the skill loading itself during product-app work: its description tells Claude to use it whenever a page in a React, Next.js or Tailwind project is redesigned, polished or reviewed. So keep it out of the product app's folder.
+Put them in separate folders so Taste Skill never loads during app work:
 
-```text
-<repo>/
-├── apps/web/       # product app      -> recipe 1 (impeccable)
-└── apps/landing/   # marketing site   -> recipe 2 (taste-skill)
-```
-
-1. Run recipe 1 inside `apps/web/` and recipe 2 inside `apps/landing/`.
-2. Open Claude Code from `apps/web/` for app work, and from `apps/landing/` (on a fresh 5-hour window) for landing-page work.
-
-If the repo can't be split, install only `impeccable`. If Taste Skill is ever needed there, install it for that task and remove it afterward.
+- `apps/web/`: run recipe 1, and open Claude Code here for app work.
+- `apps/landing/`: run recipe 2, and open Claude Code here for landing-page work.
 
 ---
 
