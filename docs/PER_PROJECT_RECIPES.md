@@ -1,6 +1,6 @@
 # Per-Project Recipes
 
-Agent C applies only the recipe Adi picked in `BOOTSTRAP.md` Phase 2, and follows its Mandatory Rule for every install and config change (what, why, where, exact command, what it pulls in, how to undo). If an upstream command has changed, follow the upstream README and tell Adi what changed.
+The agent applies only the recipe the user picked in `BOOTSTRAP.md` Phase 2, and follows its Mandatory Rule for every install and config change (what, why, where, exact command, what it pulls in, how to undo). If an upstream command has changed, follow the upstream README and tell the user what changed.
 
 ---
 
@@ -23,7 +23,7 @@ For Next.js, React, Tailwind, shadcn/ui product apps.
    "telemetry": false
    ```
 
-**Usage:** Adi says *"use impeccable"* when designing, refining, or auditing UI.
+**Usage:** The user says *"use impeccable"* when designing, refining, or auditing UI.
 
 ---
 
@@ -32,12 +32,12 @@ For Next.js, React, Tailwind, shadcn/ui product apps.
 1. Check requirements (read-only): Node 22+ (`node -v`) and Chrome, Edge or Chromium installed.
 2. From inside the landing-page folder, install it into that project only:
    ```bash
-   npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
+   npx skills add [https://github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) --skill "design-taste-frontend"
    ```
    If the CLI asks, choose project scope, not global.
 3. **Token warning:** the skill is heavy (about 30 KB `SKILL.md` plus 22 reference docs), and while it is in use it runs a finish gate in headless Chrome when Claude stops, with up to 10 minutes per run. Start landing-page work on a fresh 5-hour Claude Pro window.
 
-**Usage:** Adi says *"use taste skill."*
+**Usage:** The user says *"use taste skill."*
 
 ---
 
@@ -52,11 +52,11 @@ Put them in separate folders so Taste Skill never loads during app work:
 
 ## 4. Backend LSPs (Project Scope)
 
-Each plugin only launches a language server program, so that program must be installed first. Agent C installs the program (after explaining it, per the Mandatory Rule). Adi installs the plugin himself inside Claude Code via `/plugin`, choosing project scope, so it only loads in repos that need it.
+Each plugin only launches a language server program, so that program must be installed first. The agent installs the program (after explaining it, per the Mandatory Rule). The user installs the plugin themselves inside Claude Code via `/plugin`, choosing project scope, so it only loads in repos that need it.
 
 **Java / Spring Boot**
 
-- Program: `jdtls` (Eclipse JDT Language Server). Run `brew info jdtls` first and tell Adi what it pulls in (it needs a Java runtime).
+- Program: `jdtls` (Eclipse JDT Language Server). Run `brew info jdtls` first and tell the user what it pulls in (it needs a Java runtime).
   ```bash
   brew install jdtls
   ```
@@ -65,11 +65,11 @@ Each plugin only launches a language server program, so that program must be ins
 
 **Go**
 
-- Program: `gopls` (the official Go language server). Run `brew info gopls` first and tell Adi what it pulls in.
+- Program: `gopls` (the official Go language server). Run `brew info gopls` first and tell the user what it pulls in.
   ```bash
   brew install gopls
   ```
   Undo: `brew uninstall gopls`.
 - Plugin: `gopls-lsp@claude-plugins-official`
 
-Agent C does not run `/plugin` from a shell.
+The agent does not run `/plugin` from a shell.
