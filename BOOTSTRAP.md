@@ -40,7 +40,7 @@ Everything is in place when:
 - `typescript-language-server` is installed.
 - `~/.claude/CLAUDE.md` matches Karpathy's upstream file. Compare with:
   `curl -fsSL https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md | diff - ~/.claude/CLAUDE.md`
-- `~/.claude/settings.json` contains the attribution and git keys from step 1.5.
+- `~/.claude/settings.json` contains the attribution setting from step 1.5.
 
 If all of that is true, tell Adi *"Global setup is already in place."*, offer once to refresh `~/.claude/CLAUDE.md` from upstream, and go to Phase 2. Otherwise, run only the steps below that are still needed, in order.
 
@@ -102,27 +102,19 @@ https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.
    ```
 3. If the fetch fails, stop and report the error. Never leave a partial or empty `~/.claude/CLAUDE.md` behind.
 
-### 1.5 Turn off Claude's commit attribution and commit templates
+### 1.5 Stop Claude from adding itself as co-author
 
-By default Claude Code adds a `Co-Authored-By: Claude` trailer to every commit, a "Generated with Claude Code" line to every pull request, and follows its own built-in commit and PR message template. These settings turn all of that off, so commits read as Adi's own:
+By default Claude Code ends every commit message with a `Co-Authored-By: Claude` line, which makes GitHub show Claude's icon next to Adi's as a co-author. This setting removes that line:
 
 ```json
 {
   "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
-  },
-  "includeGitInstructions": false
+    "commit": ""
+  }
 }
 ```
 
-- `attribution.commit: ""`: no `Co-Authored-By` trailer on commits.
-- `attribution.pr: ""`: no attribution line in PR descriptions.
-- `attribution.sessionUrl: false`: no claude.ai session link in commits from cloud or Remote Control sessions.
-- `includeGitInstructions: false`: removes Claude Code's built-in commit and PR template. It also removes the git status snapshot Claude gets at the start of a session; Claude can still run `git status` itself when it needs to.
-
-Source: the `attribution` and `includeGitInstructions` entries in Claude Code's settings reference (`https://code.claude.com/docs/en/settings-reference.md`).
+Source: the `attribution.commit` entry in Claude Code's settings reference (`https://code.claude.com/docs/en/settings-reference.md`).
 
 Steps:
 
@@ -188,7 +180,7 @@ Open `~/.adis-claude/docs/PER_PROJECT_RECIPES.md` and apply only the matching se
 Print a 5-line summary:
 
 ```text
-Global:   CLAUDE.md, attribution off, Node <version>, typescript-language-server <present / installed>
+Global:   CLAUDE.md, co-author line off, Node <version>, typescript-language-server <present / installed>
 Plugins:  typescript-lsp, context7 <installed / still to install>
 Project:  <recipe applied, e.g. impeccable in apps/web, taste-skill in apps/landing>
 LSP:      <gopls / jdtls installed + plugin reminder, or none>
