@@ -1,10 +1,10 @@
 # BOOTSTRAP.md
 
-Runbook for the agent setting up Claude Code on Adi's machine. It works the same on a brand-new Mac and on a new project on an already-configured Mac.
+Runbook for the agent setting up Claude Code on the user's machine. It works the same on a brand-new Mac and on a new project on an already-configured Mac.
 
-> **Mandatory Rule for Agent C:** Never run mutating commands, overwrite files, install anything, or delete files silently. Before EVERY mutating step, explain it and wait for Adi's confirmation.
+> **Mandatory Rule for Agent:** Never run mutating commands, overwrite files, install anything, or delete files silently. Before EVERY mutating step, explain it and wait for the user's confirmation.
 
-For every install, tell Adi:
+For every install, tell the user:
 
 - **What** it is, in one plain sentence.
 - **Why** this setup needs it.
@@ -23,7 +23,7 @@ Read-only checks (listing files, reading configs, `--version`, `brew info`) need
 
 ### 1.1 Check global state (read-only)
 
-Run these and report the results to Adi as a short checklist:
+Run these and report the results to the user as a short checklist:
 
 ```bash
 brew --version
@@ -42,19 +42,19 @@ Everything is in place when:
   `curl -fsSL https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md | diff - ~/.claude/CLAUDE.md`
 - `~/.claude/settings.json` contains the attribution setting from step 1.5.
 
-If all of that is true, tell Adi *"Global setup is already in place."*, offer once to refresh `~/.claude/CLAUDE.md` from upstream, and go to Phase 2. Otherwise, run only the steps below that are still needed, in order.
+If all of that is true, tell the user *"Global setup is already in place."*, offer once to refresh `~/.claude/CLAUDE.md` from upstream, and go to Phase 2. Otherwise, run only the steps below that are still needed, in order.
 
 ### 1.2 Homebrew and Node
 
 **Homebrew** is the standard macOS package manager. It installs into `/opt/homebrew` and is used here to install Node and the language servers.
 
-If it is missing, Adi runs the official installer himself in Terminal, because it asks for his Mac password:
+If it is missing, the user runs the official installer themselves in Terminal, because it asks for their Mac password:
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+/bin/bash -c "$(curl -fsSL [https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh](https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh))"
 ```
 
-The installer prints two `eval` lines at the end that add `brew` to the PATH. Remind Adi to run them.
+The installer prints two `eval` lines at the end that add `brew` to the PATH. Remind the user to run them.
 
 **Node.js** runs the `npx` installers used in the project recipes (Impeccable, Taste Skill). Taste Skill needs version 22 or newer. If it is missing or older, ask to run:
 
@@ -72,7 +72,7 @@ Use SSH. First check that it works (read-only):
 ssh -T git@github.com
 ```
 
-It should say `Hi adivishnu-a!`. If it doesn't, stop and tell Adi his GitHub SSH key isn't set up on this Mac yet.
+It should say `Hi <github-username>!`. If it doesn't, stop and tell the user their GitHub SSH key isn't set up on this Mac yet.
 
 - If `~/.adis-claude` does not exist, ask to run:
   ```bash
@@ -88,17 +88,17 @@ It should say `Hi adivishnu-a!`. If it doesn't, stop and tell Adi his GitHub SSH
 This is the always-on set of coding guidelines. It is fetched live, untouched, from:
 
 ```text
-https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md
+[https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md](https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md)
 ```
 
-1. If `~/.claude/CLAUDE.md` already exists, warn Adi and offer to back it up first:
+1. If `~/.claude/CLAUDE.md` already exists, warn the user and offer to back it up first:
    ```bash
    mv ~/.claude/CLAUDE.md ~/.claude/CLAUDE.md.bak-$(date +%Y%m%d-%H%M%S)
    ```
 2. Download to a temp file, and only move it into place if the download succeeded and the file is not empty:
    ```bash
    mkdir -p ~/.claude
-   tmp=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md -o "$tmp" && [ -s "$tmp" ] && mv "$tmp" ~/.claude/CLAUDE.md
+   tmp=$(mktemp) && curl -fsSL [https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md](https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md) -o "$tmp" && [ -s "$tmp" ] && mv "$tmp" ~/.claude/CLAUDE.md
    ```
 3. If the fetch fails, stop and report the error. Never leave a partial or empty `~/.claude/CLAUDE.md` behind.
 
@@ -106,7 +106,7 @@ https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.
 
 By default Claude Code:
 
-- ends every commit message with a `Co-Authored-By: Claude` line, which makes GitHub show Claude's icon next to Adi's as a co-author;
+- ends every commit message with a `Co-Authored-By: Claude` line, which makes GitHub show Claude's icon next to the user's as a co-author;
 - ends every pull request description with a "Generated with Claude Code" line.
 
 This setting removes both:
@@ -124,11 +124,11 @@ Source: the `attribution.commit` and `attribution.pr` entries in Claude Code's s
 
 Steps:
 
-1. If `~/.claude/settings.json` does not exist, show Adi the content above and ask to create the file with it.
-2. If it exists, merge these keys into it without removing any other keys. Show Adi the file before and after, and ask before saving.
+1. If `~/.claude/settings.json` does not exist, show the user the content above and ask to create the file with it.
+2. If it exists, merge these keys into it without removing any other keys. Show the user the file before and after, and ask before saving.
 3. These take effect in new Claude Code sessions.
 
-### 1.6 Global plugins (Adi installs these himself)
+### 1.6 Global plugins (The user installs these themselves)
 
 Do not run `/plugin` commands from a shell script, and do not edit `~/.zshrc` or export environment variables.
 
@@ -142,18 +142,18 @@ It installs the `typescript-language-server` and `tsc` commands into Node's glob
 
 **`context7`** gives Claude live, version-accurate library docs from Upstash Context7, so no debug turns are wasted on outdated APIs. It connects to a hosted server, so nothing else needs installing.
 
-Print these for Adi to run inside Claude Code:
+Print these for the user to run inside Claude Code:
 
 ```text
 /plugin install typescript-lsp@claude-plugins-official
 /plugin install context7@claude-plugins-official
 ```
 
-If Adi says they are already installed, skip this.
+If the user says they are already installed, skip this.
 
 ---
 
-## Phase 2: Current Project Setup (Tailored by Asking Adi)
+## Phase 2: Current Project Setup (Tailored by Asking the User)
 
 ### 2.1 Inspect the current directory (read-only)
 
@@ -165,16 +165,16 @@ Look for stack signals and report what you find:
 - `apps/` folders (monorepo)
 - an empty directory (new project)
 
-### 2.2 Ask Adi 2 to 3 short questions
+### 2.2 Ask the user 2 to 3 short questions
 
-Use what you found in 2.1 to suggest a likely answer, but let Adi decide.
+Use what you found in 2.1 to suggest a likely answer, but let the user decide.
 
 1. **Backend language:** Java (Spring Boot), Go, or TypeScript / none?
 2. **Frontend surface:** which of these?
-   - a **product web app** (recipe 1: `impeccable`)
-   - a **standalone landing page / portfolio** (recipe 2: `taste-skill`)
-   - **both a product app and a landing page in the same repo** (recipe 3)
-   - **backend-only** (skip frontend setup)
+  - a **product web app** (recipe 1: `impeccable`)
+  - a **standalone landing page / portfolio** (recipe 2: `taste-skill`)
+  - **both a product app and a landing page in the same repo** (recipe 3)
+  - **backend-only** (skip frontend setup)
 3. Only if needed: anything unusual about this project (existing design tooling, a subfolder to scope to).
 
 ### 2.3 Apply only the chosen recipe
@@ -190,5 +190,5 @@ Global:   CLAUDE.md, co-author line off, Node <version>, typescript-language-ser
 Plugins:  typescript-lsp, context7 <installed / still to install>
 Project:  <recipe applied, e.g. impeccable in apps/web, taste-skill in apps/landing>
 LSP:      <gopls / jdtls installed + plugin reminder, or none>
-For Adi:  <any /plugin install lines still to run, or "nothing left">
+Next:     <any /plugin install lines still to run, or "nothing left">
 ```
