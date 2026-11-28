@@ -29,6 +29,7 @@ Run these and report the results to the user as a short checklist:
 brew --version
 node -v
 typescript-language-server --version
+gh --version
 ls -la ~/.adis-claude
 ls -la ~/.claude/CLAUDE.md
 cat ~/.claude/settings.json
@@ -43,6 +44,8 @@ Everything is in place when:
 - `~/.claude/settings.json` contains the attribution setting from step 1.5.
 
 If all of that is true, tell the user *"Global setup is already in place."*, offer once to refresh `~/.claude/CLAUDE.md` from upstream, and go to Phase 2. Otherwise, run only the steps below that are still needed, in order.
+
+Either way, run step 1.7 before Phase 2. `gh` is optional and does not count toward "already in place".
 
 ### 1.2 Homebrew and Node
 
@@ -151,6 +154,24 @@ Print these for the user to run inside Claude Code:
 
 If the user says they are already installed, skip this.
 
+### 1.7 GitHub CLI (optional)
+
+**`gh`** is GitHub's official command-line tool. Claude uses it for pull requests, issues and CI logs, and it costs no context until it runs.
+
+If 1.1 showed it installed, tell the user its version and skip this step.
+
+If it is missing, run `brew info gh` first and list what it pulls in, then ask to run:
+
+```bash
+brew install gh
+```
+
+It installs into `/opt/homebrew`. Undo: `brew uninstall gh`.
+
+Tell the user that `gh` overlaps with the GitHub MCP server, so they usually need only one. If they decline because they prefer GitHub MCP, tell them: *"Skipping. I won't install or configure GitHub MCP. Set it up yourself if you want it."*
+
+After installing, tell the user: *"Run `gh auth login` yourself. It opens a browser to sign in to GitHub."*
+
 ---
 
 ## Phase 2: Current Project Setup (Tailored by Asking the User)
@@ -186,7 +207,7 @@ Open `~/.adis-claude/docs/PER_PROJECT_RECIPES.md` and apply only the matching se
 Print a 5-line summary:
 
 ```text
-Global:   CLAUDE.md, co-author line off, Node <version>, typescript-language-server <present / installed>
+Global:   CLAUDE.md, co-author line off, Node <version>, typescript-language-server <present / installed>, gh <present / installed / skipped>
 Plugins:  typescript-lsp, context7 <installed / still to install>
 Project:  <recipe applied, e.g. impeccable in apps/web, taste-skill in apps/landing>
 LSP:      <gopls / jdtls installed + plugin reminder, or none>
