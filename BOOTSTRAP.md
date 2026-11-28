@@ -23,8 +23,8 @@ ls -la ~/.claude/skills/audit 2>/dev/null
 
 Decide:
 
-- **`~/.claude/CLAUDE.md`** is set up correctly if it is a regular file (not a symlink into `adis-claude`) and its content matches Karpathy's upstream guidelines (`https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md`). You can compare with `curl -fsSL <url> | diff - ~/.claude/CLAUDE.md`.
-- **Stale legacy links** exist if `~/.claude/skills/audit` exists and points into `adis-claude`, or if `~/.claude/CLAUDE.md` is a symlink into `adis-claude` (older versions of this repo shipped their own `CLAUDE.md`, which no longer exists).
+- **`~/.claude/CLAUDE.md`** is set up correctly if its content matches Karpathy's upstream guidelines (`https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md`). You can compare with `curl -fsSL <url> | diff - ~/.claude/CLAUDE.md`.
+- **A stale legacy link** exists if `~/.claude/skills/audit` exists and points into `adis-claude`.
 
 If `~/.claude/CLAUDE.md` is set up correctly and there are no stale links, tell Adi: *"Global setup is already in place."* Offer once to refresh `~/.claude/CLAUDE.md` from upstream (only if he wants), then go straight to Phase 2.
 
@@ -51,7 +51,7 @@ https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.
 
 Steps, each confirmed with Adi:
 
-1. If `~/.claude/CLAUDE.md` already exists (file or symlink), warn Adi and offer to back it up first:
+1. If `~/.claude/CLAUDE.md` already exists, warn Adi and offer to back it up first:
    ```bash
    mv ~/.claude/CLAUDE.md ~/.claude/CLAUDE.md.bak-$(date +%Y%m%d-%H%M%S)
    ```
@@ -62,13 +62,13 @@ Steps, each confirmed with Adi:
    ```
 3. If the fetch fails, stop and report the error. Never leave a partial or empty `~/.claude/CLAUDE.md` behind.
 
-### 1.4 Remove stale legacy links (only if found in 1.1)
+### 1.4 Remove the stale legacy link (only if found in 1.1)
 
-- If `~/.claude/skills/audit` points into `adis-claude`, ask to run:
-  ```bash
-  rm ~/.claude/skills/audit
-  ```
-- If `~/.claude/CLAUDE.md` was a symlink into `adis-claude`, step 1.3 already replaced it. Confirm with `ls -la ~/.claude/CLAUDE.md`.
+If `~/.claude/skills/audit` points into `adis-claude`, ask to run:
+
+```bash
+rm ~/.claude/skills/audit
+```
 
 ### 1.5 Global plugins (Adi installs these himself)
 
