@@ -2,7 +2,7 @@
 
 Runbook for the agent setting up Claude Code on Adi's machine. It works the same on a brand-new Mac and on a new project on an already-configured Mac.
 
-> **Mandatory Rule for Agent C:** Never run mutating commands, overwrite files, install project tooling, or delete symlinks silently. Before EVERY mutating step, briefly explain what you are about to do (exact URL, path, or command) and wait for Adi's confirmation.
+> **Mandatory Rule for Agent C:** Never run mutating commands, overwrite files, install project tooling, or delete files silently. Before EVERY mutating step, briefly explain what you are about to do (exact URL, path, or command) and wait for Adi's confirmation.
 
 Read-only checks (listing files, reading configs, `git status`) need no confirmation. Everything else does, one step at a time. If a step fails, stop and report it. Do not improvise a workaround without asking.
 
@@ -18,15 +18,11 @@ Run these checks and report the results to Adi in a short list:
 ls -la ~/.adis-claude 2>/dev/null
 ls -la ~/.claude/CLAUDE.md 2>/dev/null
 head -20 ~/.claude/CLAUDE.md 2>/dev/null
-ls -la ~/.claude/skills/audit 2>/dev/null
 ```
 
-Decide:
+`~/.claude/CLAUDE.md` is set up correctly if its content matches Karpathy's upstream guidelines (`https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md`). You can compare with `curl -fsSL <url> | diff - ~/.claude/CLAUDE.md`.
 
-- **`~/.claude/CLAUDE.md`** is set up correctly if its content matches Karpathy's upstream guidelines (`https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/CLAUDE.md`). You can compare with `curl -fsSL <url> | diff - ~/.claude/CLAUDE.md`.
-- **A stale legacy link** exists if `~/.claude/skills/audit` exists and points into `adis-claude`.
-
-If `~/.claude/CLAUDE.md` is set up correctly and there are no stale links, tell Adi: *"Global setup is already in place."* Offer once to refresh `~/.claude/CLAUDE.md` from upstream (only if he wants), then go straight to Phase 2.
+If it is set up correctly, tell Adi: *"Global setup is already in place."* Offer once to refresh `~/.claude/CLAUDE.md` from upstream (only if he wants), then go straight to Phase 2.
 
 Otherwise, run the steps below that are still needed, in order.
 
@@ -70,15 +66,7 @@ Steps, each confirmed with Adi:
    ```
 3. If the fetch fails, stop and report the error. Never leave a partial or empty `~/.claude/CLAUDE.md` behind.
 
-### 1.4 Remove the stale legacy link (only if found in 1.1)
-
-If `~/.claude/skills/audit` points into `adis-claude`, ask to run:
-
-```bash
-rm ~/.claude/skills/audit
-```
-
-### 1.5 Global plugins (Adi installs these himself)
+### 1.4 Global plugins (Adi installs these himself)
 
 Do not run `/plugin` commands from a shell script and do not edit `~/.zshrc` or export environment variables. Explain each plugin in one line and print the commands for Adi to run inside Claude Code:
 

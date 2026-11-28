@@ -1,12 +1,10 @@
 # Per-Project Recipes
 
-Copy-ready setup for each kind of project. Agent C applies only the recipe Adi picked in `BOOTSTRAP.md` Phase 2, and confirms with Adi before every command and every config file.
-
-All tools here are maintained upstream. This repo does not copy their files or add rules of its own. If an upstream command or flag has changed, follow the upstream README and tell Adi what changed.
+Agent C applies only the recipe Adi picked in `BOOTSTRAP.md` Phase 2, and confirms with Adi before every command and every config file. If an upstream command has changed, follow the upstream README and tell Adi what changed.
 
 ---
 
-## 1. Product Web App Only -> `pbakaus/impeccable`
+## 1. Product Web App -> `pbakaus/impeccable`
 
 For Next.js, React, Tailwind, shadcn/ui product apps.
 
@@ -14,71 +12,57 @@ For Next.js, React, Tailwind, shadcn/ui product apps.
    ```bash
    npx impeccable install --providers=claude --scope=project
    ```
-   Accept the edit hook when asked. It is a Rust checker with 62 rules that runs on edits and uses 0 LLM tokens.
-2. Inside Claude Code, run once per project:
+   Accept the design hook. It runs a local checker (no LLM calls) on every UI file Claude edits and hands the findings back to Claude, which costs a few tokens per edit but catches design problems before they ship. On the first edit it downloads its engine into `~/.impeccable/bin/`.
+2. Reload Claude Code, then run once:
    ```text
    /impeccable init
    ```
-3. Set `.impeccable/config.json` to:
+   It asks a few questions and writes `PRODUCT.md` and `.impeccable/config.json`. Let it make its own choices (including `buildPath`).
+3. Turn telemetry off for the project by adding this key to `.impeccable/config.json`, keeping whatever `init` wrote:
    ```json
-   {
-     "buildPath": "code",
-     "telemetry": false
-   }
+   "telemetry": false
    ```
-   If the file already has other keys, merge these two in instead of overwriting.
 
 **Usage:** Adi says *"use impeccable"* when designing, refining, or auditing UI.
 
 ---
 
-## 2. Standalone Landing Page / Portfolio Only -> `Leonxlnx/taste-skill`
+## 2. Landing Page / Portfolio -> `Leonxlnx/taste-skill`
 
-1. Install it **only** inside the dedicated landing-page or portfolio folder, following the current install steps in the `Leonxlnx/taste-skill` README. Never install it globally.
-2. **Token warning:** Taste Skill v2.5+ is heavy: a ~30 KB `SKILL.md`, 5 reference docs, and a `Stop` hook that runs a headless-Chrome check for up to 600 seconds. Start landing-page work on a fresh 5-hour Claude Pro window.
+1. Check requirements (read-only): Node 22+ (`node -v`) and Chrome, Edge or Chromium installed.
+2. From inside the landing-page folder, install it into that project only:
+   ```bash
+   npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
+   ```
+   If the CLI asks, choose project scope, not global.
+3. **Token warning:** the skill is heavy (about 30 KB `SKILL.md` plus 22 reference docs), and while it is in use it runs a finish gate in headless Chrome when Claude stops, with up to 10 minutes per run. Start landing-page work on a fresh 5-hour Claude Pro window.
 
 **Usage:** Adi says *"use taste skill."*
 
 ---
 
-## 3. Both Product App and Landing Page in the Same Project
+## 3. Product App and Landing Page in the Same Repo
 
-Goal: no hook clash. Taste Skill's `Stop` hook must never fire during product-app sessions, and its styles must not bleed into the app.
-
-### Recommended: monorepo subfolders
+Taste Skill's finish gate only runs while the skill is in use. The real risk is the skill loading itself during product-app work: its description tells Claude to use it whenever a page in a React, Next.js or Tailwind project is redesigned, polished or reviewed. So keep it out of the product app's folder.
 
 ```text
 <repo>/
-├── apps/web/       # product app      -> impeccable only
-└── apps/landing/   # marketing site   -> taste-skill only
+├── apps/web/       # product app      -> recipe 1 (impeccable)
+└── apps/landing/   # marketing site   -> recipe 2 (taste-skill)
 ```
 
-1. Put the product app in `apps/web/` and the landing page in `apps/landing/`.
-2. Inside `apps/web/`, follow recipe 1 (`impeccable`, with `"buildPath": "code"` and `"telemetry": false`).
-3. Inside `apps/landing/`, follow recipe 2 (`taste-skill`).
-4. Open Claude Code from `apps/web/` for app work, and from `apps/landing/` (on a fresh 5-hour window) for landing-page work.
+1. Run recipe 1 inside `apps/web/` and recipe 2 inside `apps/landing/`.
+2. Open Claude Code from `apps/web/` for app work, and from `apps/landing/` (on a fresh 5-hour window) for landing-page work.
 
-Because each tool is scoped to its own folder, Taste Skill's `Stop` hook (`.taste-skill/build.json`) never runs in app sessions, and the two design systems stay separate.
-
-### Fallback: single Next.js repo with app and marketing routes
-
-Use this only when splitting into `apps/` is not practical.
-
-1. Install `impeccable` at the repo root (recipe 1). Its edit hook costs 0 tokens, so it is safe everywhere.
-2. Install `taste-skill` **without** enabling its `Stop` hook at the root or globally, so it cannot take over product-app turns.
-3. Invoke it explicitly on the marketing route only:
-   ```text
-   use taste skill on src/app/(marketing)
-   ```
-4. Run its Chrome verification check manually, only when finishing the landing page.
+If the repo can't be split, install only `impeccable`. If Taste Skill is ever needed there, install it for that task and remove it afterward.
 
 ---
 
-## 4. Backend Language LSPs (Project Scope Only)
+## 4. Backend LSPs (Project Scope)
 
-Adi installs these himself inside Claude Code via `/plugin`, choosing **project scope**, so they do not use RAM in repos that do not need them.
+Adi installs these himself inside Claude Code via `/plugin`, choosing project scope, so they only load in repos that need them:
 
 - **Java / Spring Boot:** `jdtls-lsp@claude-plugins-official`
 - **Go:** `gopls-lsp@claude-plugins-official`
 
-Agent C prints the reminder and does not try to run `/plugin` from a shell.
+Agent C prints the reminder and does not run `/plugin` from a shell.
